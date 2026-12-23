@@ -60,6 +60,19 @@ Get-FileHash .\TableSplit.exe -Algorithm SHA256
 - Windows 10 또는 11 (64비트)
 - DRM 파일 읽기와 결과 DRM 걸기는 PC에 Microsoft Excel과 회사 DRM 프로그램이 있어야 합니다. 일반 엑셀·CSV는 Excel 없이도 됩니다.
 
+## 개발 언어와 환경
+| 구분 | 내용 |
+|---|---|
+| 개발 언어 | Rust(계산·파일 읽고 쓰기), JavaScript·HTML·CSS(화면), PowerShell·C#(DRM 파일을 Excel로 열 때만) |
+| 앱 틀 | Tauri 2. Windows에 들어 있는 WebView2로 화면을 띄우는 데스크톱 앱 |
+| 엑셀 처리 | calamine(읽기: xlsx·xls·xlsb), rust_xlsxwriter(쓰기), csv·encoding_rs(CSV, UTF-8·CP949 한글) |
+| 금액 계산 | rust_decimal(소수 오차 없는 십진 계산, 원 단위 반올림) |
+| 파일 암호 | xlsx 표준 암호화(ECMA-376 Agile, AES-256·SHA-512) |
+| 양식 암호 저장 | Windows DPAPI |
+| 빌드·배포 | GitHub Actions(windows-latest)에서 테스트·빌드, 릴리스에 exe와 SHA-256을 올림 |
+| 실행 환경 | Windows 10/11 64비트, WebView2 런타임, 화면 언어 한국어 |
+| 크기 | exe 한 파일 약 7.5MB, 설치·관리자 권한 필요 없음 |
+
 ---
 이 저장소는 실행 파일 배포 전용이며 소스 코드는 들어 있지 않습니다. 화면 이미지는 예시 데이터입니다.
 
